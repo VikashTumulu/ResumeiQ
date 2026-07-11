@@ -1,0 +1,9 @@
+package com.aniketh.resumeiq.repository;
+
+import com.aniketh.resumeiq.entity.AnalysisResult;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface AnalysisResultRepository extends JpaRepository<AnalysisResult, Long> {
+    List<AnalysisResult> findByResumeId(Long resumeId);
+}
