@@ -33,8 +33,6 @@ build/
 .vscode/
 
 ### Secrets ###
-application.properties
-application.yml
 application-local.yml
 .env
 
