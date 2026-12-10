@@ -7,12 +7,16 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 import java.util.List;
 import java.util.Map;
 
 @Service
 public class LlmAnalysisService {
+    private static final Logger log = LoggerFactory.getLogger(LlmAnalysisService.class);
 
     @Value("${gemini.api.key}")
     private String apiKey;
@@ -39,15 +43,22 @@ public class LlmAnalysisService {
                 )
         );
 
-        String rawResponse = webClient.post()
-                .uri("/v1beta/models/gemini-2.5-flash:generateContent")
-                .header("x-goog-api-key", apiKey)
-                .contentType(MediaType.APPLICATION_JSON)
-                .header(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
-                .bodyValue(requestBody)
-                .retrieve()
-                .bodyToMono(String.class)
-                .block();
+        String rawResponse;
+        try {
+            rawResponse = webClient.post()
+                    .uri("/v1beta/models/gemini-3.6-flash:generateContent")
+                    .header("x-goog-api-key", apiKey)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
+                    .bodyValue(requestBody)
+                    .retrieve()
+                    .bodyToMono(String.class)
+                    .block();
+        } catch (WebClientResponseException e) {
+            log.error("Gemini API error {}: {}", e.getStatusCode(), e.getResponseBodyAsString());
+            throw e;
+        }
+        log.info("Gemini raw response: {}", rawResponse);
 
         return extractTextFromResponse(rawResponse);
     }

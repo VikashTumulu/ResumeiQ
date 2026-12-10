@@ -38,7 +38,7 @@ public class AnalysisService {
         result.setWeaknesses(node.path("weaknesses").toString());
         result.setMissingKeywords(node.path("missingKeywords").toString());
         result.setSectionFeedback(node.path("sectionFeedback").toString());
-        result.setModelUsed("gemini-2.5-flash");
+        result.setModelUsed("gemini-3.6-flash");
 
         return analysisResultRepository.save(result);
     }
