@@ -58,7 +58,8 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(Arrays.asList(
                 "http://127.0.0.1:5500",
                 "http://localhost:5500",
-                "https://stellar-caramel-f05fbc.netlify.app"
+                "https://stellar-caramel-f05fbc.netlify.app",
+                "https://resumeiq-frontend-0ncr.onrender.com"
         ));
 
         configuration.setAllowedMethods(Arrays.asList(
