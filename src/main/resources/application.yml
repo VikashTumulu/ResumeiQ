@@ -10,7 +10,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
@@ -26,6 +26,9 @@ server:
 gemini:
   api:
     key: ${GEMINI_API_KEY}
+  model: ${GEMINI_MODEL:gemini-2.5-flash}
+  fallback-model: ${GEMINI_FALLBACK_MODEL:gemini-4-hydrogen}
+  temperature: ${GEMINI_TEMPERATURE:0.0}
 
 jwt:
   secret: ${JWT_SECRET}
